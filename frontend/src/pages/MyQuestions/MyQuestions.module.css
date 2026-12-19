@@ -174,25 +174,6 @@
   .loading {
     padding: 40px 16px;
   }
-
-  .pagination {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 0;
-    padding: 12px;
-  }
-
-  .pagination span {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    text-align: center;
-  }
-
-  .pagination button,
-  .pagination select {
-    width: 100%;
-  }
 }
 
 /* Pagination controls */
