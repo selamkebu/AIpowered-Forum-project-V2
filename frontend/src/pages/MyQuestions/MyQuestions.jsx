@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
 // Same service the Dashboard uses
 import { questionService } from "../../services/question/question.service.js";
@@ -120,10 +120,14 @@ const [meta, setMeta] = useState(null);
     {meta && (
       <div className={styles.pagination}>
         <button
+          type="button"
+          className={styles.paginationButton}
           onClick={() => changePage(page - 1)}
           disabled={!meta.hasPreviousPage}
+          aria-label="Previous page"
+          title="Previous page"
         >
-          Previous
+          <ChevronLeft size={18} aria-hidden />
         </button>
 
         <span>
@@ -131,10 +135,14 @@ const [meta, setMeta] = useState(null);
         </span>
 
         <button
+          type="button"
+          className={styles.paginationButton}
           onClick={() => changePage(page + 1)}
           disabled={!meta.hasNextPage}
+          aria-label="Next page"
+          title="Next page"
         >
-          Next
+          <ChevronRight size={18} aria-hidden />
         </button>
 
         <select

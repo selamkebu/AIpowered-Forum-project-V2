@@ -163,6 +163,7 @@ function QuestionDetail() {
   let navigate1 = useNavigate();
   let location1 = useLocation();
   let contributeSectionRef = useRef(null);
+  let repliesSectionRef = useRef(null);
   let shareMenuRef = useRef(null);
   let [question, setQuestion] = useState(null);
   let [answers, setAnswers] = useState([]);
@@ -574,7 +575,8 @@ function QuestionDetail() {
         </Link>
       </section>
       <section className={`${styles.top}`}>
-        <div className={`${styles.question}`}>
+        <div className={styles.mainColumn}>
+          <div className={`${styles.question}`}>
           <div className={`${styles.credentials}`}>
             <div>
               <Avatar name={fullName(question.author)} size="40" round />
@@ -755,24 +757,18 @@ function QuestionDetail() {
               {isBookmarked ? "Saved" : "Save"}
             </button>
 
-            {!isOwnQuestion && (
-              <button
-                type="button"
-                className={styles.contributeButton}
-                onClick={() =>
-                  contributeSectionRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  })
-                }
-              >
-                Contribute an answer
-              </button>
-            )}
-
-            <button className={`${styles.comments}`}>
+            <button
+              type="button"
+              className={`${styles.comments}`}
+              onClick={() =>
+                repliesSectionRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                })
+              }
+            >
               <MessageSquare size={16} />
-              {answers.length} Answers
+              {answers.length} {answers.length === 1 ? "Reply" : "Replies"}
             </button>
             {canEditQuestion && !isEditingQuestion && (
               <div className={styles.questionManagementActions}>
@@ -824,7 +820,7 @@ function QuestionDetail() {
               aria-labelledby="delete-question-confirmation"
             >
               <p id="delete-question-confirmation">
-                Delete this question and all its answers? This action cannot be
+                Delete this question and all its replies? This action cannot be
                 undone.
               </p>
               <div className={styles.deleteConfirmationActions}>
@@ -849,35 +845,16 @@ function QuestionDetail() {
           )}
         </div>
 
-        <div className={`${styles.related}`}>
-          <h2>Related Questions</h2>
-
-          {related.map((relatedquestion) => (
-            <div
-              key={relatedquestion.id}
-              className={`${styles.relatedQuestion}`}
-            >
-              <Link
-                key={relatedquestion.id}
-                to={`/question/${relatedquestion.questionHash}`}
-              >
-                <p className={`${styles.relatedtitle}`}>
-                  {relatedquestion.title}
-                </p>
-                <p className={`${styles.date}`}>
-                  {formatDate(relatedquestion.createdAt)}
-                </p>
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section>
+          <section
+            ref={repliesSectionRef}
+            id="question-replies"
+            className={styles.repliesSection}
+          >
         <div>
           <h2 className={`${styles.sectiontitle}`}>
-            Community Answers ({answers.length})
+            Community Replies ({answers.length})
           </h2>
-          <nav className={styles.answerSort} aria-label="Sort answers">
+          <nav className={styles.answerSort} aria-label="Sort replies">
             <button
               type="button"
               className={`${styles.answerSortLink} ${
@@ -908,8 +885,8 @@ function QuestionDetail() {
                 className={styles.answerRankingRefresh}
                 onClick={() => handleAnswerSort("recommended", true)}
                 disabled={isSortingAnswers}
-                aria-label="Refresh recommended answer ranking"
-                title="Refresh recommended answer ranking"
+                aria-label="Refresh recommended reply ranking"
+                title="Refresh recommended reply ranking"
               >
                 <RefreshCw
                   size={16}
@@ -931,7 +908,7 @@ function QuestionDetail() {
           {answers.length === 0 ? (
             <div className={`${styles.noanswer}`}>
               <MessageSquare size={25} />
-              <p>Be the first to help!</p>
+              <p>Be the first to reply!</p>
               <p>
                 This question is waiting for an expert like you. Share your
                 knowledge and earn reputation points.
@@ -1056,25 +1033,30 @@ function QuestionDetail() {
             })
           )}
         </div>
-        <div>
-              {/* Existing question and answers UI */}
-
-              <button className={`${styles.returntoYourQuestion}`} onClick={handleReturnToCreateQuestion}>
+          {location1.state?.showReturnToDraft && (
+            <div>
+              <button
+                type="button"
+                className={styles.returntoYourQuestion}
+                onClick={handleReturnToCreateQuestion}
+              >
                 <ArrowLeft size={16} />
                 Return to Your Question
               </button>
-          </div>
-      </section>
+            </div>
+          )}
+          </section>
       {!isOwnQuestion && (
         <section
           ref={contributeSectionRef}
+          id="contribute-reply"
           className={`${styles.contibute}`}
         >
-          <h2 className={`${styles.sectiontitle}`}>Contribute an answer</h2>
+          <h2 className={`${styles.sectiontitle}`}>You got a reply?</h2>
           {postError && <p className={`${styles.postError}`}>{postError}</p>}
           {postSuccess && (
             <p className={styles.postSuccess} role="status" aria-live="polite">
-              Answer posted successfully.
+              Reply posted successfully.
             </p>
           )}
 
@@ -1103,7 +1085,7 @@ function QuestionDetail() {
               ]}
               textareaProps={{
                 placeholder:
-                  "Type your answer here... You can use Markdown to format your code!",
+                  "Type your reply here... You can use Markdown to format your code!",
               }}
             />
           </div>
@@ -1141,7 +1123,7 @@ function QuestionDetail() {
                 "Posting..."
               ) : (
                 <>
-                  Post Your Answer
+                  Post Your Reply
                   <Send size={16} aria-hidden />
                 </>
               )}
@@ -1151,8 +1133,28 @@ function QuestionDetail() {
         
         
       )}
+        </div>
+
+        <aside className={styles.related}>
+          <h2>Related Questions</h2>
+          {related.map((relatedquestion) => (
+            <div
+              key={relatedquestion.id}
+              className={styles.relatedQuestion}
+            >
+              <Link to={`/question/${relatedquestion.questionHash}`}>
+                <p className={styles.relatedtitle}>
+                  {relatedquestion.title}
+                </p>
+                <p className={styles.date}>
+                  {formatDate(relatedquestion.createdAt)}
+                </p>
+              </Link>
+            </div>
+          ))}
+        </aside>
+      </section>
     </div>
-    
   );
 }
 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useId } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, LogOut, Sparkles } from 'lucide-react';
 import { getUserInitials, resolveAvatarUrl } from '../../lib/avatar';
@@ -36,7 +36,6 @@ export default function Navbar({
 }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const searchHistoryId = useId();
   const [failedAvatarUrl, setFailedAvatarUrl] = useState(null);
   const isProfileActive = location.pathname === '/profile';
   const resolvedAvatarUrl = resolveAvatarUrl(user?.avatar);
@@ -139,14 +138,8 @@ export default function Navbar({
           placeholder="Search questions by keyword…"
           className={styles["navbar__search-input"]}
           aria-label="Search questions by keyword"
-          autoComplete="on"
-          list={searchHistoryId}
+          autoComplete="off"
         />
-        <datalist id={searchHistoryId}>
-          {searchHistory.map(term => (
-            <option key={term} value={term} />
-          ))}
-        </datalist>
         {searchTerm.length >= 3 && (
           <button
             type="button"
