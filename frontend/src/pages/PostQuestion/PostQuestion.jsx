@@ -522,6 +522,7 @@ function PostQuestion() {
                         navigate(`/question/${question.questionHash}`, {
                           state: {
                             returnTo: location.pathname,
+                            showReturnToDraft: true,
                             draft: {
                               formData,
                               duplicateFound,

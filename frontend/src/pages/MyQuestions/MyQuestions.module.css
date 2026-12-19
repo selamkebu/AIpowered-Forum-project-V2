@@ -77,33 +77,6 @@
 
 .questionItem {
   position: relative;
-  border-left: 3px solid transparent;
-  transition:
-    border-left-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.questionItem::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background-color: #f97316;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-}
-
-.questionItem:hover,
-.questionItem:focus-within {
-  border-left-color: #f97316;
-}
-
-.questionItem:hover::before,
-.questionItem:focus-within::before {
-  opacity: 1;
 }
 
 .questionItem + .questionItem {
@@ -233,7 +206,6 @@
   flex-wrap: wrap;
 }
 
-.pagination button,
 .pagination select {
   padding: 8px 14px;
   border: 1px solid var(--border);
@@ -244,11 +216,25 @@
   font-size: 14px;
 }
 
-.pagination button:hover:not(:disabled) {
+.paginationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.paginationButton:hover:not(:disabled) {
   background-color: var(--surface-hover);
 }
 
-.pagination button:disabled {
+.paginationButton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }

@@ -13,6 +13,8 @@ import {
 } from "react-router-dom";
 import {
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   Library,
   MessageSquare,
   RefreshCw,
@@ -436,10 +438,14 @@ export default function Dashboard() {
         {!isSemantic && meta && (
           <div className={styles.pagination}>
             <button
+              type="button"
+              className={styles.paginationButton}
               onClick={() => setPagination({ searchKey, page: page - 1 })}
               disabled={!meta.hasPreviousPage}
+              aria-label="Previous page"
+              title="Previous page"
             >
-              Previous
+              <ChevronLeft size={18} aria-hidden />
             </button>
 
             <span>
@@ -447,10 +453,14 @@ export default function Dashboard() {
             </span>
 
             <button
+              type="button"
+              className={styles.paginationButton}
               onClick={() => setPagination({ searchKey, page: page + 1 })}
               disabled={!meta.hasNextPage}
+              aria-label="Next page"
+              title="Next page"
             >
-              Next
+              <ChevronRight size={18} aria-hidden />
             </button>
 
             <select

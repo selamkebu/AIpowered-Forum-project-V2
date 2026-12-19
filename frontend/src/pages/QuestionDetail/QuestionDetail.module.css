@@ -46,7 +46,15 @@
   display: grid;
   grid-template-columns: minmax(0, 2.8fr) minmax(220px, 1fr);
   gap: 24px;
+  align-items: start;
   margin: 30px 0 70px;
+}
+
+.mainColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .question {
@@ -93,16 +101,15 @@
   align-items: center;
   gap: 5px;
   padding: 8px 10px;
-  background-color: var(--surface-container-low);
-  border: 1px solid var(--border);
+  background-color: transparent;
+  border: 0;
   border-radius: 10px;
   color: var(--text-secondary);
   cursor: pointer;
 }
 .voteButtonActive {
   color: var(--primary-dark);
-  border-color: var(--primary);
-  background-color: var(--primary-light);
+  background-color: transparent;
 }
 .voteButton:disabled {
   opacity: 0.55;
@@ -125,12 +132,12 @@
   border-radius: 8px;
 }
 .extra .questionManagementActions .editIconButton {
-  background-color: var(--surface-container-low);
-  border: 1px solid var(--border);
+  background-color: transparent;
+  border: 0;
 }
 .extra .questionManagementActions .deleteIconButton {
-  background-color: var(--error-light);
-  border: 1px solid var(--error);
+  background-color: transparent;
+  border: 0;
 }
 .contentActions,
 .answerActions {
@@ -159,16 +166,16 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 8px;
-  background-color: var(--surface-container-low);
+  background-color: transparent;
   color: var(--text-secondary);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 .editIconButton:hover {
-  background-color: var(--surface-container-high);
-  border-color: var(--border-hover);
+  background-color: transparent;
+  border-color: transparent;
 }
 .editIconButton:focus-visible {
   outline: 2px solid #f97316;
@@ -181,16 +188,16 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--error);
+  border: 0;
   border-radius: 8px;
-  background-color: var(--error-light);
+  background-color: transparent;
   color: var(--error);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 .deleteIconButton:hover:not(:disabled) {
-  background-color: var(--error-light);
-  border-color: var(--error);
+  background-color: transparent;
+  border-color: transparent;
 }
 .deleteIconButton:focus-visible {
   outline: 2px solid #dc2626;
@@ -261,16 +268,16 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--error);
+  border: 0;
   border-radius: 8px;
-  background-color: var(--error-light);
+  background-color: transparent;
   color: var(--error);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 .deleteIconButton:hover:not(:disabled) {
-  background-color: var(--error-light);
-  border-color: var(--error);
+  background-color: transparent;
+  border-color: transparent;
 }
 .deleteIconButton:focus-visible {
   outline: 2px solid #dc2626;
@@ -287,14 +294,22 @@
 }
 .extra button {
   padding: 10px;
-  background-color: var(--surface-container-low);
+  background-color: transparent;
   border-radius: 10px;
-  border: 1px solid var(--border);
+  border: 0;
   color: var(--text-secondary);
   display: flex;
 }
+.extra .comments {
+  border: 0;
+  border-radius: 10px;
+  background-color: transparent;
+}
 .related {
   min-width: 0;
+  position: sticky;
+  top: 24px;
+  align-self: start;
 }
 .relatedQuestion {
   background-color: var(--surface);
@@ -318,14 +333,6 @@
   font-weight: 600;
   margin-bottom: 25px;
 }
-.extra .contributeButton {
-  padding: 8px 20px;
-  background-color: #e87c37;
-  color: white;
-  border: 1px solid #de6d27;
-  border-radius: 8px;
-  cursor: pointer;
-}
 .share {
   position: relative;
 }
@@ -334,9 +341,9 @@
   align-items: center;
   gap: 5px;
   padding: 8px 10px;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 10px;
-  background-color: var(--surface-container-low);
+  background-color: transparent;
   color: var(--text-secondary);
   cursor: pointer;
 }
@@ -454,6 +461,13 @@
   font-size: 13px;
   margin-bottom: 12px;
 }
+.repliesSection {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 0 25px 25px;
+  scroll-margin-top: 24px;
+}
 /* when there is no answer */
 
 .noanswer {
@@ -486,16 +500,15 @@
   align-items: center;
   gap: 5px;
   padding: 8px 10px;
-  background-color: var(--surface-container-low);
-  border: 1px solid var(--border);
+  background-color: transparent;
+  border: 0;
   border-radius: 10px;
   color: var(--text-secondary);
   cursor: pointer;
 }
 .answerVoteButtonActive {
   color: var(--primary-dark);
-  border-color: var(--primary);
-  background-color: var(--primary-light);
+  background-color: transparent;
 }
 .answerVoteButton:disabled {
   opacity: 0.55;
@@ -653,6 +666,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     margin: 24px 0 48px;
+  }
+
+  .related {
+    position: static;
   }
 
   .question {

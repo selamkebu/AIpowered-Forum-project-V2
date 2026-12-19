@@ -27,7 +27,7 @@ afterEach(() => {
 });
 
 describe('Navbar search history', () => {
-  it('saves submitted searches and restores them as suggestions', () => {
+  it('saves submitted searches without browser suggestion arrows', () => {
     const firstRender = render(
       <MemoryRouter initialEntries={['/dashboard']}>
         <Navbar title='Dashboard' user={null} onLogout={vi.fn()} />
@@ -46,18 +46,7 @@ describe('Navbar search history', () => {
       ),
     ).toEqual(['react hooks']);
 
-    firstRender.unmount();
-
-    const secondRender = render(
-      <MemoryRouter initialEntries={['/dashboard']}>
-        <Navbar title='Dashboard' user={null} onLogout={vi.fn()} />
-      </MemoryRouter>,
-    );
-
-    expect(
-      secondRender.container.querySelector(
-        'datalist option[value="react hooks"]',
-      ),
-    ).toBeInTheDocument();
+    expect(searchInput).not.toHaveAttribute('list');
+    expect(firstRender.container.querySelector('datalist')).not.toBeInTheDocument();
   });
 });
